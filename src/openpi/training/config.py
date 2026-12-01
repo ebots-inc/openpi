@@ -1075,7 +1075,7 @@ _CONFIGS = [
             name="pi05_ebots_cart_fiber_optic",
             model=pi0_config.Pi0Config(pi05=True, action_horizon=25),
             data=LeRobotEbotsDataConfig(
-                repo_id="EbotsVLA/set_1", 
+                repo_id="/home/hsaadatzi/.cache/huggingface/lerobot/EbotsVLA/VLA_datasets/set_1", 
                 assets=AssetsConfig(
                     assets_dir="./assets/pi05_ebots_cart_fiber_optic",  
                     asset_id="EbotsVLA/set_1",       
