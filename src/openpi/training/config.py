@@ -1089,6 +1089,18 @@ _CONFIGS = [
                     "left_wrist_0_rgb": "cam_left_wrist",
                     "right_wrist_0_rgb": "cam_right_wrist",
                 },
+                # Match HIL-SERL port-insertion crops in the original camera orientation.
+                crop_windows={
+                    "base_0_rgb": ebots_policy.CropSpec(
+                        y_start=0.15, y_end=0.55, x_start=0.3, x_end=0.7,
+                    ),
+                    "left_wrist_0_rgb": ebots_policy.CropSpec(
+                        y_start=0.0, y_end=0.55, x_start=0.2, x_end=0.75,
+                    ),
+                    "right_wrist_0_rgb": ebots_policy.CropSpec(
+                        y_start=0.0, y_end=0.45, x_start=0.25, x_end=0.7,
+                    ),
+                },
                 repack_transforms=_transforms.Group(
                     inputs=[
                         _transforms.RepackTransform(
@@ -1110,8 +1122,8 @@ _CONFIGS = [
             batch_size=32,
             weight_loader=weight_loaders.CheckpointWeightLoader("gs://openpi-assets/checkpoints/pi05_base/params"),
             num_train_steps=30_000,
-        ),
-        TrainConfig(
+    ),
+    TrainConfig(
         name="pi0_aloha_towel",
         model=pi0_config.Pi0Config(),
         data=LeRobotAlohaDataConfig(
